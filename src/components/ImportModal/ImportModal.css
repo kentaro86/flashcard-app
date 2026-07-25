@@ -1,0 +1,208 @@
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: white;
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: slideUp 0.3s ease;
+}
+
+.modal-sub {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.modal-hint {
+    font-size: 0.8rem;
+    background: #f1f2f6;
+    padding: 8px;
+    border-radius: 6px;
+    color: var(--text-secondary);
+}
+
+.import-area {
+    width: 100%;
+    height: 200px;
+    padding: 12px;
+    border: 1px solid #dfe6e9;
+    border-radius: 8px;
+    font-family: monospace;
+    font-size: 0.9rem;
+    resize: vertical;
+}
+
+.import-area:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.modal-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+}
+
+.modal-btn.cancel {
+    background: #f1f2f6;
+    color: var(--text-secondary);
+}
+
+.modal-btn.import {
+    background: var(--primary-color);
+    color: white;
+}
+
+.modal-btn:hover {
+    transform: translateY(-2px);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.divider {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin: 8px 0;
+    position: relative;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 45%;
+    height: 1px;
+    background: #e0e0e0;
+}
+
+.divider::before {
+    left: 0;
+}
+
+.divider::after {
+    right: 0;
+}
+
+.import-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.import-section h3 {
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.hint-text {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+/* Reusing modal-btn as base but specific classes in JSX were different (cancel-btn, confirm-btn)
+   Let's map them to existing styles or add new ones to match previous consistent design.
+   In JSX I used cancel-btn and confirm-btn. Let's add those mapping to modal-btn styles
+   OR update JSX to use modal-btn class. 
+   Ideally I should have updated JSX to use existing classes, but I introduced new ones.
+   I'll add the new classes here to be safe and consistent.
+*/
+.cancel-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    background: #f1f2f6;
+    color: var(--text-secondary);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.confirm-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    background: var(--primary-color);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.file-input-hidden {
+    display: none;
+    /* Hide the actual file input */
+}
+
+.file-select-btn {
+    display: inline-block;
+    padding: 16px 24px;
+    background: var(--primary-color);
+    color: white;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    border: none;
+}
+
+.file-select-btn:hover {
+    background: #0069d9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(9, 132, 227, 0.3);
+}
+
+.file-select-btn:active {
+    transform: translateY(0);
+}
+
+textarea {
+    width: 100%;
+    height: 100px;
+    padding: 8px;
+    border: 1px solid #dfe6e9;
+    border-radius: 6px;
+    resize: vertical;
+    font-family: inherit;
+}

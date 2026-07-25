@@ -1,0 +1,126 @@
+.controls-container {
+    width: 100%;
+    padding: var(--spacing-md);
+    margin-top: auto;
+    /* Push to bottom */
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    z-index: 200;
+    /* Ensure above nav buttons (z-index 100) */
+    position: relative;
+    /* Context for absolute filter panel */
+}
+
+.controls-main {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    /* Tighten gap to fit more buttons */
+    flex-wrap: wrap;
+    /* wrap on very small screens */
+}
+
+.active-play {
+    background: var(--accent-color) !important;
+    color: #2d3436;
+}
+
+.control-btn {
+    background: var(--glass-bg);
+    backdrop-filter: var(--backdrop-blur);
+    -webkit-backdrop-filter: var(--backdrop-blur);
+    border: var(--glass-border);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    padding: 12px 24px;
+    border-radius: 99px;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.control-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.control-btn:active {
+    transform: translateY(0);
+}
+
+.filter-toggle.active {
+    background: var(--primary-color);
+    color: white;
+}
+
+.filter-panel {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: var(--radius-md);
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0;
+
+    /* Overlay positioning */
+    position: absolute;
+    bottom: 90px;
+    /* Above the control buttons */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    z-index: 300;
+}
+
+.filter-panel.open {
+    max-height: 60vh; /* Use viewport height for better responsiveness */
+    padding: var(--spacing-md);
+    padding-bottom: 32px; /* Extra padding at bottom */
+    opacity: 1;
+    margin-bottom: 0;
+    overflow-y: auto; /* Enable scrolling when content overflows */
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling for iOS */
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filter-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.filter-options {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-chip {
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.filter-chip.selected {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}

@@ -1,0 +1,501 @@
+.flashcard-container {
+    background-color: transparent;
+    width: 100%;
+    max-width: 400px;
+    height: 500px;
+    /* Fixed height for consistency */
+    perspective: 1000px;
+    margin: 0 auto;
+    cursor: pointer;
+    animation: fadeIn 0.4s ease-out;
+}
+
+@media only screen and (min-width: 768px) and (orientation: landscape) {
+    .flashcard-container {
+        max-width: 90vw;
+        /* Even Wider */
+        height: 85vh;
+        /* Much Taller */
+        min-height: 500px;
+        margin-top: 10px;
+    }
+
+    .card-text {
+        font-size: 4rem;
+        /* Much larger text */
+    }
+
+    .prompt-text {
+        font-size: 1.5rem;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.flashcard-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.flashcard-inner.flipped {
+    transform: rotateY(180deg);
+}
+
+.flashcard-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--glass-bg);
+    backdrop-filter: var(--backdrop-blur);
+    -webkit-backdrop-filter: var(--backdrop-blur);
+    border: var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 32px;
+    overflow: hidden;
+}
+
+.flashcard-front {
+    z-index: 2;
+}
+
+.flashcard-back {
+    transform: rotateY(180deg);
+    background: rgba(255, 255, 255, 0.85);
+    /* Slightly more opaque for reading */
+}
+
+/* Content Styling */
+.card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* Center vertically in the container */
+    gap: var(--spacing-md);
+    width: 100%;
+    height: 100%;
+    /* Take full height */
+}
+
+.card-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-secondary);
+    opacity: 0.8;
+}
+
+.card-text {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-primary);
+    margin: var(--spacing-md) 0;
+}
+
+.prompt-text {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    text-align: left;
+    background: rgba(0, 0, 0, 0.03);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    width: 100%;
+}
+
+.card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 16px;
+    /* Space from title */
+}
+
+.tag {
+    background: rgba(9, 132, 227, 0.1);
+    /* Primary color low opacity */
+    color: var(--primary-color);
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.difficulty-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid currentColor;
+}
+
+.difficulty-badge[data-level="初級"] {
+    color: #2ecc71;
+    background: rgba(46, 204, 113, 0.1);
+}
+
+.difficulty-badge[data-level="中級"] {
+    color: #f1c40f;
+    background: rgba(241, 196, 15, 0.1);
+}
+
+.difficulty-badge[data-level="上級"] {
+    color: #e74c3c;
+    background: rgba(231, 76, 60, 0.1);
+}
+
+/* Placeholder */
+.placeholder-visual {
+    margin-top: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    opacity: 0.6;
+}
+
+.placeholder-icon {
+    font-size: 3rem;
+}
+
+.bookmark-btn {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    z-index: 10;
+    padding: 4px;
+    transition: all 0.2s;
+    opacity: 0.6;
+}
+
+.bookmark-btn:hover {
+    transform: scale(1.2);
+    opacity: 1;
+}
+
+.bookmark-btn.active {
+    color: var(--accent-color);
+    opacity: 1;
+    text-shadow: 0 0 10px rgba(253, 203, 110, 0.4);
+}
+
+.uploaded-image-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    margin-top: var(--spacing-sm);
+}
+
+.card-image {
+    max-width: 100%;
+    max-height: 100%;
+    /* Allow image to fill container height */
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: var(--radius-md);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Landscape Optimization for Images */
+@media only screen and (min-width: 768px) and (orientation: landscape) {
+    .uploaded-image-container {
+        height: auto;
+        flex: 1;
+        /* Allow container to grow */
+    }
+
+    .card-image {
+        max-height: 75vh;
+        /* Use almost full available card height */
+        width: auto;
+    }
+}
+
+.dragging-over {
+    background: rgba(9, 132, 227, 0.1) !important;
+    border: 3px dashed var(--primary-color) !important;
+    box-shadow: 0 0 20px rgba(9, 132, 227, 0.3);
+}
+
+.replace-hint {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 99px;
+    font-size: 0.9rem;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.uploaded-image-container:hover .replace-hint,
+.dragging-over .replace-hint {
+    opacity: 1;
+}
+
+.edit-btn {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: white;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    cursor: pointer;
+    z-index: 1000;
+    /* Ensure on top */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: all 0.2s;
+    opacity: 1;
+    /* Force visible */
+}
+
+.edit-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    background: #f8f9fa;
+}
+
+.edit-area {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.edit-tip-textarea {
+    width: 100%;
+    font-size: 1rem;
+    padding: 8px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--text-primary);
+    font-family: inherit;
+    outline: none;
+    resize: none;
+    min-height: 80px;
+    /* Allow 4-5 lines */
+}
+
+.edit-tip-textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(9, 132, 227, 0.2);
+}
+
+.card-tip {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.5);
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-top: 8px;
+    font-style: italic;
+    white-space: pre-wrap;
+    /* Preserve newlines */
+    text-align: left;
+    /* Usually better for multi-line text */
+    max-width: 100%;
+}
+
+.mastered-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    z-index: 10;
+    padding: 4px;
+    transition: all 0.2s;
+    opacity: 0.6;
+}
+
+.mastered-btn.active {
+    color: #2ecc71;
+    /* Green for success/done */
+    opacity: 1;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(46, 204, 113, 0.4);
+}
+
+.mastered-btn:hover {
+    transform: scale(1.2);
+    opacity: 1;
+}
+
+/* Visual cue for mastered card container? Optional */
+.flashcard-container.mastered-card .flashcard-front {
+    border: 2px solid rgba(46, 204, 113, 0.3);
+}
+
+.edit-textarea {
+    width: 100%;
+    font-size: 1.5rem;
+    padding: 8px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--text-primary);
+    font-family: inherit;
+    resize: none;
+    min-height: 120px;
+    outline: none;
+}
+
+.edit-textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(9, 132, 227, 0.2);
+}
+
+.edit-tags-input {
+    width: 100%;
+    font-size: 1rem;
+    padding: 8px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--text-secondary);
+    font-family: inherit;
+    outline: none;
+}
+
+.edit-tags-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(9, 132, 227, 0.2);
+}
+
+.edit-controls {
+    display: flex;
+    gap: 12px;
+}
+
+.edit-action-btn {
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.save-btn {
+    background: var(--primary-color);
+    color: white;
+}
+
+.save-btn:hover {
+    background: #0069d9;
+}
+
+.cancel-btn {
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--text-secondary);
+}
+
+.cancel-btn:hover {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+/* iPad Landscape Textarea Adjustment */
+@media only screen and (min-width: 768px) and (orientation: landscape) {
+    .edit-textarea {
+        font-size: 2.5rem;
+        min-height: 300px;
+        /* Taller on iPad */
+        line-height: 1.4;
+    }
+
+    .edit-btn {
+        bottom: 24px;
+        right: 24px;
+        font-size: 2rem;
+    }
+
+    .delete-btn {
+        bottom: 24px;
+        left: 24px;
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+}
+
+.delete-btn {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: white;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    color: #e74c3c; /* Red for delete */
+    cursor: pointer;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: all 0.2s;
+    opacity: 0.6;
+}
+
+.delete-btn:hover {
+    transform: scale(1.1);
+    opacity: 1;
+    background: #fff5f5;
+    box-shadow: 0 6px 16px rgba(231, 76, 60, 0.2);
+}
